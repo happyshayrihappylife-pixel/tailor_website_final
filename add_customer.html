@@ -1,0 +1,52 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('index') }}">Mudassar Tailor Management</a>
+      </div>
+    </nav>
+    <div class="container mt-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Add Customer</h5>
+          <form method="post" class="row g-3">
+            <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+            <div class="col-md-6"><label class="form-label">Contact</label><input class="form-control" name="contact" required></div>
+            <div class="col-md-6"><label class="form-label">Booking Date</label><input class="form-control" name="booking"></div>
+            <div class="col-md-6"><label class="form-label">Delivery Date</label><input class="form-control" name="delivery"></div>
+            <div class="col-md-4"><label class="form-label">Total</label><input class="form-control" name="total" required></div>
+            <div class="col-md-4"><label class="form-label">Advance</label><input class="form-control" name="advance" required></div>
+            <div class="col-md-4"><label class="form-label">Length</label><input class="form-control" name="length"></div>
+            <div class="col-md-3"><label class="form-label">Bazu</label><input class="form-control" name="bazu"></div>
+            <div class="col-md-3"><label class="form-label">Tera</label><input class="form-control" name="tera"></div>
+            <div class="col-md-3"><label class="form-label">Gala</label><input class="form-control" name="gala"></div>
+            <div class="col-md-3"><label class="form-label">Chest</label><input class="form-control" name="chest"></div>
+            <div class="col-md-3"><label class="form-label">Width</label><input class="form-control" name="width"></div>
+            <div class="col-md-3"><label class="form-label">Ghera</label><input class="form-control" name="ghera"></div>
+            <div class="col-md-3"><label class="form-label">Shalwar Length</label><input class="form-control" name="shalwar"></div>
+            <div class="col-md-3"><label class="form-label">Coller/Ban</label><input class="form-control" name="coller"></div>
+            <div class="col-md-3"><label class="form-label">Poncha</label><input class="form-control" name="poncha"></div>
+            <div class="col-md-3"><label class="form-label">Front Pocket</label><input class="form-control" name="f_pocket"></div>
+            <div class="col-md-3"><label class="form-label">Shalwar Pocket</label><input class="form-control" name="s_pocket"></div>
+            <div class="col-md-3"><label class="form-label">Cuff Size</label><input class="form-control" name="cuff"></div>
+            <div class="col-12"><label class="form-label">Extra Details</label><textarea class="form-control" name="tafseel" rows="3"></textarea></div>
+            <div class="col-12">
+              <button class="btn btn-success">Add Customer</button>
+              <a class="btn btn-secondary" href="{{ url_for('index') }}">Back</a>
+              <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

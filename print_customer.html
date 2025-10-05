@@ -1,0 +1,50 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      @media print { .no-print{display:none;} }
+      body{padding:20px}
+      .header{text-align:center;margin-bottom:18px}
+      .details td{padding:6px 8px}
+    </style>
+  </head>
+  <body>
+    <div class="no-print mb-3">
+      <a class="btn btn-secondary" href="{{ url_for('index') }}">← Back</a>
+      <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+    </div>
+    <div class="header">
+      <h2>Mudassar Tailor Shop</h2>
+      <div>Address: ____________________</div>
+      <div>Phone: ______________________</div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Customer #{{ index+1 }} — {{ customer.name }}</h5>
+        <table class="table table-borderless details">
+          <tr><td><strong>Contact</strong></td><td>{{ customer.contact }}</td>
+              <td><strong>Booking</strong></td><td>{{ customer.booking }}</td></tr>
+          <tr><td><strong>Delivery</strong></td><td>{{ customer.delivery }}</td>
+              <td><strong>Total</strong></td><td>{{ customer.total }}</td></tr>
+          <tr><td><strong>Advance</strong></td><td>{{ customer.advance }}</td>
+              <td><strong>Remaining</strong></td><td>{{ customer.remaining }}</td></tr>
+        </table>
+        <hr>
+        <h6>Measurements</h6>
+        <div class="row">
+          {% for k,v in customer.measurements.items() %}
+          <div class="col-md-4"><strong>{{ k }}:</strong> {{ v or '-' }}</div>
+          {% endfor %}
+        </div>
+        <hr>
+        <h6>Extra Details</h6>
+        <p>{{ customer.tafseel or '-' }}</p>
+      </div>
+    </div>
+  </body>
+</html>
